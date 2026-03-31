@@ -1,0 +1,13 @@
+server.log
+server.out.log
+server.err.log
+.gradle/
+build/
+app/build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.iml
+.idea/
+captures/

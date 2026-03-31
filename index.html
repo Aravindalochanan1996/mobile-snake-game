@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <meta name="theme-color" content="#f3efe7" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="game-shell" aria-label="Snake game">
+        <header class="hud">
+          <div>
+            <p class="eyebrow">Classic Snake</p>
+            <h1>Snake</h1>
+          </div>
+          <div class="stats">
+            <p>Score: <span id="score">0</span></p>
+            <p>Status: <span id="status">Ready</span></p>
+          </div>
+        </header>
+
+        <div class="board-wrap">
+          <div
+            id="board"
+            class="board"
+            role="grid"
+            aria-label="Snake board"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <div class="actions">
+          <button id="pauseButton" type="button">Pause</button>
+          <button id="restartButton" type="button">Restart</button>
+        </div>
+
+        <div class="controls" aria-label="On-screen controls">
+          <button data-direction="up" type="button" aria-label="Move up">Up</button>
+          <div class="controls-row">
+            <button data-direction="left" type="button" aria-label="Move left">Left</button>
+            <button data-direction="down" type="button" aria-label="Move down">Down</button>
+            <button data-direction="right" type="button" aria-label="Move right">Right</button>
+          </div>
+        </div>
+
+        <p class="help">Use arrow keys or WASD to move. Pause anytime and restart after game over.</p>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

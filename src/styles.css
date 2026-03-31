@@ -1,0 +1,159 @@
+:root {
+  color-scheme: light;
+  --bg: #f3efe7;
+  --panel: #fffdf8;
+  --line: #d9d0c1;
+  --text: #2d2a26;
+  --muted: #6f6559;
+  --snake: #2f6f49;
+  --snake-head: #214f34;
+  --food: #c54b35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overscroll-behavior: none;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+}
+
+.game-shell {
+  width: min(100%, 540px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(54, 44, 30, 0.08);
+}
+
+.hud,
+.actions,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud {
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+h1,
+.stats p,
+.help {
+  margin: 0;
+}
+
+.stats {
+  text-align: right;
+}
+
+.board-wrap {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #f8f4ed;
+}
+
+.board {
+  --grid-size: 16;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: #efe7db;
+  border-radius: 3px;
+}
+
+.snake {
+  background: var(--snake);
+}
+
+.cell.head {
+  background: var(--snake-head);
+}
+
+.food {
+  background: var(--food);
+}
+
+.actions {
+  margin-top: 16px;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.controls {
+  margin-top: 16px;
+  flex-direction: column;
+}
+
+.controls-row {
+  display: flex;
+  gap: 12px;
+}
+
+.help {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 520px) {
+  .game-shell {
+    padding: 16px;
+  }
+
+  .hud {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats {
+    text-align: left;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
